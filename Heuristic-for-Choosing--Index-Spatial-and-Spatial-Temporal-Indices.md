@@ -14,10 +14,23 @@ For example, along the longitudinal axis, at 20 bits of precision and a range of
 
     CELLS(d,i) = QR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
 
-The maximum of the total possible cells for each dimension yields the least constraining dimension for a query and a given index.   Call this value TCmax(i).
-Using algebra, compute a an adjusted  Query Range AQR(i) for a each dimension:
+The maximum of the total possible cells for each dimension yields the least constraining dimension for a query and a given index.   
+Call this value TCmax(i).  One method of comparing an index's constraints for a given query is to compare the query areas. Since the area of each cell may different based on the precision for dimension in each index.  Comparing the query area requires normalizing the cell widths or normalized query ranges. The adjusted  query region per dimension is computed as follows:
 
     AQR(d,i) = TCmax(i) * (SFCmax(d) - SFCmin(d)) / 2^bits(d, i).
+
+Rather than use this approach, we first look at how each dimension is represented in the Hilbert curve. In computation of the Hilbert curve, bits across each dimension are interleaved.  Thus, the least constraining dimension occupies the most significant bit.  Each bit splits the search space.  Ideally, we want the search space split at the right most bit.  Thus, we want to maximum the determining bit **from** the left.
+
+The next step is determine the number of bits from the left.
+
+     NB(d,i) = log(QR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d)))/bits
+             = (bits - log( (SFCmax(d) - SFCmin(d))/QR)) / bits
+             = (bits - (log (SFCmax(d) - SFCmin(d)) + log(QR)) / bits
+
+The maximum of the is TRmax.  TB = sum of bits(d) for all d.
+The bits from the left for an index is(1-TRMax) * TB.  Maximizing the bits from the left is choosing the index with smallest precision.
+
+
 
 Using the adjusted dimension, recompute (conflation) the search cells.  Applying some algebra, the adjusted cell amount is TCMax(i). 
 
@@ -25,9 +38,9 @@ Using the adjusted dimension, recompute (conflation) the search cells.  Applying
               = TCmax(i) * (SFCmax(d) - SFCmin(i)) / 2^bits(d,i)  * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
               = TCmax(i)
 
-At this point, just double or cube TCmax(i) (per two or three dimensions, respectively) for index.  The smallest value corresponds to the optimal index.
+The end goal
 
-An aside: Consider that, in computation of the Hilbert curve, bits across each dimension are interleaved.  Thus, the least constraining dimension occupies the most significant bit.  A set of interleaved bits, one per dimension can be viewed as a bisecting hyperplane.  The goal can then be restated as minimizing the number of bisecting hyperplanes.
+
  
 # Statistics Approach
 
