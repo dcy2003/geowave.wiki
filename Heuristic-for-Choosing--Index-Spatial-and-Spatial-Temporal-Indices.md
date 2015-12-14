@@ -1,6 +1,8 @@
 This page discussions heuristics for choosing indices. Along with discussions focused on secondary indexing, this discussion will result in solutions integrated into a cost based optimizer.   
 
 
+WIP WIP WIPW IPW
+
 The first requirement is determining a low-cost (computative resource) solution for choosing between a spatial index and a spatial temporal index without using statistics.    Each index has an assigned set of dimensions: latitude, longitude and time.  Within a bin, time is bounded. For example, a default bin is one year. The time bounds depend on the index strategy configuration.
 
 # Heuristic without Statistics
