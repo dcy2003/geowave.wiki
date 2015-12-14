@@ -6,16 +6,24 @@ Ideally, an an effective index strategy reduces the size and number of ranges of
 
 In general, the idea is to make a judgement by comparing the least constraining dimensions.
 
-The number of cells per each integral value for a specific dimension i (i is in {latitude, longitude, time}) is 2^bits(i)/(SFCmax(i) - SFCmin(i)).
+The number of cells per each integral value for a specific dimension d of index i (d is in {latitude, longitude, time}) is 2^bits(d,i)/(SFCmax(d) - SFCmin(d)).
 
 For example, along the longitudinal axis, at 20 bits of precision and a range of 360 degrees, the number of cells per degree is roughly 2913.  Multiplied by the query range yields the number of cells to be scanned by the query scanner.  For example, a query over a range 46-48 degrees 2913*2 requires a search of 5826 cells.
 
-The maximum of the total possible cells for each dimension yields the least constraining dimension.   Call this value Tmax.
-Using algebra, we see that a QueryRange for a each dimension, QR(i), is:
-QR(i) = TCmax * (SFCmax(i) - SFCmin(i)) / 2^bits(i)
+    CELLS(d,i) = QR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
 
-Taking the product of all QR(i)/
+The maximum of the total possible cells for each dimension yields the least constraining dimension for a query and a given index.   Call this value TCmax(i).
+Using algebra, compute a an adjusted  Query Range AQR(i) for a each dimension:
 
+    AQR(d,i) = TCmax(i) * (SFCmax(d) - SFCmin(d)) / 2^bits(d, i).
+
+Using the adjusted dimension, recompute the conflation of the search cells.  Applying some algebra, the result is that each cell is TCMax(i). 
+
+    ACELLS(d,i) = AQR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
+              = TCmax(i) * (SFCmax(d) - SFCmin(i)) / 2^bits(d,i)  * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
+              = TCmax(i)
+
+At this point, just double or cube TCmax(i) (per two or three dimensions, respectively) for index.  The smallest value corresponds to the optimal index.
 
 An aside: Consider that, in computation of the Hilbert curve, bits across each dimension are interleaved.  Thus, the least constraining dimension occupies the most significant bit.  A set of interleaved bits, one per dimension can be viewed as a bisecting hyperplane.  The goal can then be restated as minimizing the number of bisecting hyperplanes.  
 
