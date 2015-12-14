@@ -17,7 +17,7 @@ Using algebra, compute a an adjusted  Query Range AQR(i) for a each dimension:
 
     AQR(d,i) = TCmax(i) * (SFCmax(d) - SFCmin(d)) / 2^bits(d, i).
 
-Using the adjusted dimension, recompute the conflation of the search cells.  Applying some algebra, the result is that each cell is TCMax(i). 
+Using the adjusted dimension, recompute the conflation of the search cells.  Applying some algebra, the adjusted cell amount is TCMax(i). 
 
     ACELLS(d,i) = AQR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
               = TCmax(i) * (SFCmax(d) - SFCmin(i)) / 2^bits(d,i)  * 2^bits(d,i)/(SFCmax(d) - SFCmin(d))
