@@ -1,7 +1,7 @@
 This page discussions heuristics for choosing indices. Along with discussions focused on secondary indexing, this discussion will result in solutions integrated into a cost based optimizer.   
 
 
-WIP WIP WIPW IPW
+WIP WIP WIP WIP
 
 The first requirement is determining a low-cost (computative resource) solution for choosing between a spatial index and a spatial temporal index without using statistics.    Each index has an assigned set of dimensions: latitude, longitude and time.  Within a bin, time is bounded. For example, a default bin is one year. The time bounds depend on the index strategy configuration.
 
@@ -10,14 +10,26 @@ Ideally, an an effective index strategy reduces the size and number of ranges of
 
 In general, the idea is to make a judgement by comparing the least constraining dimensions.
 
-The number of cells per each integral value for a specific dimension d of index i (d is in {latitude, longitude, time}) is 2^bits(d,i)/(SFCmax(d) - SFCmin(d)).
+The number of cells that cover the range values for a specific dimension d of index i (d is in {latitude, longitude, time}) is 2^bits(d,i)/(SFCmax(d) - SFCmin(d)).
 
-For example, along the longitudinal axis, at 20 bits of precision and a range of 360 degrees, the number of cells per degree is roughly 2913.  Multiplied by the query range yields the number of cells to be scanned by the query scanner.  For example, a query over a range 46-48 degrees 2913*2 requires a search of 5826 cells.
+For example, along the longitudinal axis, at 20 bits of precision and a range of 360 degrees, the number of cells per degree is roughly 2913.  A range Multiplied by the query range yields the number of cells to be scanned by the query scanner.  For example, a query over a range 46-48 degrees 2913*2 requires a search of 5826 cells.  
 
     CELLS(d,i) = QR(d,i)/(SFCmax(d) - SFCmin(d)) * 2^bits(d,i)
 
 The maximum of the total possible cells for each dimension yields the least constraining dimension for a query and a given index.   
 Call this value TCmax(i).  One method of comparing an index's constraints for a given query is to compare the query areas. Since the area of each cell may different based on the precision for dimension in each index.  
+
+The adjusted query region per dimension is computed as follows:
+
+    AQR(d,i) = TCmax(i) * (SFCmax(d) - SFCmin(d)) / 2^bits(d, i).
+
+In computation of the Hilbert curve, bits across each dimension are interleaved.  Thus, the least constraining dimension occupies the most significant bit.  Each bit splits the search space.  Ideally, we want the search space split at the right most bit.  Thus, we want to maximum the determining bit **from** the left.
+
+The next step is determine the number of bits from the left.  First, lets determine a ratio of the number of bits used per dimension.  log( CELLS(d,i) ) is the number of bits used to represent a cell number.
+     
+      MB(d) = log( CELLS(d,i) ) / bits(d,i)
+            = log(QR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d)))/bits(d,i)
+            = (bits(d,i) - log((SFCmax(d) - SFCmin(d))/QR(d,i))) / bits(d,i)
 
 Ideally, we want to measure area.  First compute Max bits per dimension d over all indices.
 
@@ -32,18 +44,8 @@ Next is to adjusted the CELLS into the appropriate size.
                = QR(d,i) / (SFCmax(d) - SFCmin(d)) * MB(d) 
 Comparing the query area requires normalizing the cell widths or normalized query ranges. 
 
-The adjusted query region per dimension is computed as follows:
 
-    AQR(d,i) = TCmax(i) * (SFCmax(d) - SFCmin(d)) / 2^bits(d, i).
 
-Rather than use this approach, we first look at how each dimension is represented in the Hilbert curve. In computation of the Hilbert curve, bits across each dimension are interleaved.  Thus, the least constraining dimension occupies the most significant bit.  Each bit splits the search space.  Ideally, we want the search space split at the right most bit.  Thus, we want to maximum the determining bit **from** the left.
-
-The next step is determine the number of bits from the left.  First, lets determine a ratio of the number of bits used per dimension
-
-      log( CELLS(d,i) ) is the number of bits used to represent a cell number.
-      MB(d) = log( CELLS(d,i) ) / bits(d,i)
-            = log(QR(d,i) * 2^bits(d,i)/(SFCmax(d) - SFCmin(d)))/bits(d,i)
-            = (bits(d,i) - log((SFCmax(d) - SFCmin(d))/QR(d,i))) / bits(d,i)
 
 The maximum of the is TRmax.  TB = sum of bits(d) for all d.
 The bits from the left for an index is(1-TRMax) * TB.  Maximizing the bits from the left is choosing the index with smallest precision.
