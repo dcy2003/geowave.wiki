@@ -11,7 +11,7 @@ The number of cells that cover the range values for a specific dimension d of in
 
 For example, along the longitudinal axis, at 20 bits of precision and a range of 360 degrees, the number of cells per degree is roughly 2913.  A range Multiplied by the query range yields the number of cells to be scanned by the query scanner.  For example, a query over a range 46-48 degrees 2913*2 requires a search of 5826 cells.  
 
-    CELLS(d,i) = ceiling(QR(d,i)/(SFCmax(d) - SFCmin(d)) * 2^bits(d,i))
+    CELLS(d,i) = ceiling(QR(d)/(SFCmax(d) - SFCmin(d)) * 2^bits(d,i))
 
 The maximum of the total possible cells for each dimension yields the least constraining dimension for a query and a given index.  The problem is that the bits of precision per each strategy are not necessarily the same.  For example, a geo-temporal index may assign 20 bits per dimension and a geospatial may use 30 bits per dimension.  Furthermore, the absence of dimension definition in one strategy makes it difficult to compare another computation where the dimension is defined.
 
@@ -23,13 +23,21 @@ Finding the maximum always fails to select a strategy the defines MORE dimension
 
 Simply comparing the minimum is insufficient. As a heuristic, we want to approximate the cost such that the bounding hyper cubes for a query from strategy with more dimensions and less precision is close but exceeds the actual cost.
 
+# Chosen Approach
+
+The range, PBR(i,d), of a single bit for index i and dimension d is (SFCmax(d) - SFCmin(d))/2^bits(d,i).
+The number of bits used by a query is LOG2(QR(d)/PBR(i))
+The number of bits from fixed from the left, FL(d,i), is bits(d,i) - LOG2(QR(d)/PBR(i))
+The **least** constraining dimension uses the **least **amount of bits of fixed bits _from the left_.  The right most used bits represent the variability over which the query range must cover. For example, half of the world latitude is 1 bit, 1/4 of the world is 2 bits etc. Assume a single byte, the left half the world is a range from 00000000 01111111.  The leftmost bit (0 for the left halt of the world) does not change.  Using the example of a quarter of the world, suppose the quarter is 11.  The left most bits will be 11. The right six bits vary, giving a range of 11000000 to 11111111.  The use of the bits per dimension are interleaved. Thus, the least constraining is the one that produces query ranges with the most least fixed bits from the left, defined the number of dimensions multiplied by FL(d,i). 
+     FLT(i) = |d in i| * FL(d,i)
+We want the query that maximizes FLT(i), the index that produces a range with most fixed bits from the left.
+
+# Other techniques explored
 One possible implementation is comparing between each strategy the minimum ratio multiplied by the number of dimensions. 
 
      COST(i) for QR = (Min RATIO(d,i) for all d of i) * |d|
 
 Another approach is to compute area.   The problem is that area is unknown for the missing dimension (e.g. time in a geospatial index).  It cannot be assumed by any given precision.  Thus, the heuristic is constrained to only compare what is known.  The most constraining dimension is the easiest most likely candidate. 
-
-# Other techniques explored
 
 The adjusted query region per dimension is computed as follows:
 
