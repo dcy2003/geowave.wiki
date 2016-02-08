@@ -6,7 +6,10 @@ The second change will be towards more interactions.  We will introduce the conc
 
 ### Examples
 Admittedly these examples are somewhat inspired by git.
-'geowave index add <name>' will take the user through an index configuration wizard
-'geowave store add <name>' will take the user through data store configuration
+
+`geowave index add <name>` will take the user through an index configuration wizard
+
+`geowave store add <name>` will take the user through data store configuration
+
 There will be other operations than 'add' such as 'list' and 'rm'
 
