@@ -2,8 +2,13 @@ We are migrating our commandline tools to JCommander and considering ways to mak
 
 We will create a temp directory with cached information that can be re-used across command line runs ('.geowave directory').
 
-## Commands that effect local configuration only
-### `store`
+### `config` _Commands that effect local configuration only_
+'addstore'
+'addindex'
+'set'
+'get'
+'list'
+
 Subcommands
 * `add <name> <options>`
 Will guide through unfulfilled options in a wizard.  -f can be used to assume default values. -q can be used to 
