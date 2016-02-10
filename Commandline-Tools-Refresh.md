@@ -3,11 +3,19 @@ We are migrating our commandline tools to JCommander and considering ways to mak
 We will create a temp directory with cached information that can be re-used across command line runs ('.geowave directory').
 
 ### `config` _Commands that effect local configuration only_
-'addstore'
-'addindex'
-'set'
-'get'
-'list'
+* `addstore <name> <options>`
+
+options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration for this type, -n or --namespace, and -<typename>.<option> where <typename> for example could be accumulo, and <option> includes each of those individual options such as zookeeper, user, and instance.  All options will be prompted with defaults provided if they are not given on the command line explicitly.  -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
+ 
+* `rmstore <name>`
+Will prompt the user with "are you sure" and then will delete all config associated with the name
+ -f or --force will immediately error if required options aren't given and not prompt the user for yes/no.
+
+* `addindex`
+
+* `rmindex`
+* `set` 
+* `list` 
 
 Subcommands
 * `add <name> <options>`
