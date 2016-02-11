@@ -77,36 +77,40 @@ This wraps localToHdfs with mrToGW operations, run serially, all options are the
 print out the formats available with descriptions for what they support
 
 ### `store` _Operations to manage a remote store_
-* `listindex`
+* `listindex <store>`
 
 display all indices in this remote store
 
-* `listadapter`
+* `listadapter <store>`
 
 display all adapters in this remote store
 
-* `liststat`
+* `liststat <store>`
 
 display all stats in this remote store
-* `rmindex`
+* `rmindex <store> <indexId>`
 
 remove an index from the remote store and all associated data for the index
 
-* `rmadapter`
+* `rmadapter <store> <adapterId>`
 
 remove an adapter from the remote store and all associated data for the adapter
 
-* `rmstat`
+* `rmstat <statId>`
 
 remove a statistic from the remote store. You will be prompted with are you sure.
 
-* `calcstat`
+* `calcstat <statId> <adapterId>`
 
 calculate a specific statistic in the remote store, given adapter ID and statistic ID.  If that stat already exists you will be prompted with an are you sure you want to overwrite it.
 
 * `recalcstats`
 
 recalculate all stats
+
+* `clear <store>`
+
+You will be prompted with are you sure.  If yes, you will delete all information in this store (data and metadata).
 
 ### `analytic` _Commands that run mapreduce or spark processing to enhance an existing GeoWave dataset_
 * `kde`
