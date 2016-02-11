@@ -23,7 +23,7 @@ options include -t or --type <typename>, -d or --default flag to indicate to mak
 
 * `rmindex <name>`
 
-Will prompt the user with "are you sure" and then will delete all config associated with the name
+Will prompt the user with "are you sure" and then will delete all config associated with the name.
  -f or --force will immediately error if required options aren't given and not prompt the user for yes/no.
 
 * `cpindex <name> <newname>`
@@ -32,6 +32,12 @@ Copy the index info from <name> to <newname> any option provided will override t
 
 * `addindexgrp <grpname> <comma delimited index/group name list>`
 
+Group multiple index configurations together given a name.  This acts as a convenience for re-using multiple indices together on ingest.
+
+* `rmindexgrp <grpname>`
+
+Will prompt the user with "are you sure" and then will delete all config associated with the group name.
+ -f or --force will immediately error if required options aren't given and not prompt the user for yes/no.
 
 * `set <propertyname=value>` 
 
@@ -42,19 +48,69 @@ Will set a valid property name within the cache.  This can be useful if you want
 List all properties in local config.  -f or --filter will allow you to give a regex to filter the list by (useful regexes may be 'store' or 'index' to isolate properties for one or the other or a particular store/index name to further isolate the list).
 
 ### `ingest` _Commands that ingest data directly into GeoWave or stage data to be ingested into GeoWave_
-* `localToGeoWave <file or directory> <storename> <comma delimited index list> <options>`
+* `localToGW <file or directory> <storename> <comma delimited index/group list> <options>`
 
--f or --force can be used to assume default values. -q or --quiet can be used to output nothing.
+-q or --quiet can be used to output nothing. -x or --extension will limit the files parsed to particular extensions, and -f or --format will limit the formats to attempt to parse files with.
 
-* `localToKafka <file or dirctory>`
-Will ask if you're sure.  -f will automatically do it.
-* `ls`
+* `localToKafka <file or directory> <options>`
 
-### Examples
-Admittedly these examples are somewhat inspired by git.
+options include --kafkaprops, --metadataBrokerList, --requestRequiredAcks, --produceType, --serializerClass, --retryBackoffMs,  -q or --quiet can be used to output nothing, -x or --extension will limit the files parsed to particular extensions, and -f or --format will limit the formats to attempt to parse files with.  This is useful for producing a stream of GeoWave compliant data (avro encoded) that a consumer can then directly ingest into GeoWave.
 
-`geowave index add <name>` will take the user through an index configuration wizard
+* `localToHdfs <file or directory> <hdfs host:port/path to base directory to write to>`
 
-`geowave store add <name>` will take the user through data store configuration
+-x or --extension will limit the files parsed to particular extensions, and -f or --format  will limit the formats to attempt to parse files with.  This is useful for staging data in HDFS that can then utilize mapreduce to parallelize GeoWave ingest (and can be reused for several mapreduce ingest runs if necessary). Avro encoded data will be put on HDFS that can be directly consumed by geowave mapreduce ingest operations.
 
-There will be other operations than 'add' such as 'list' and 'rm'
+* `kafkaToGW <store name> <comma delimited index/group list> <options>`
+
+options include --kafkaprops, --groupId, --zookeeperConnect, --autoOffsetReset, --fetchMessageMaxBytes, --consumerTimeoutMs,  -q or --quiet can be used to output nothing, -x or --extension will limit the extensions, and -f or --format will limit the formats to try. This is useful in conjunction with `localToKafka` in consuiming a stream of GeoWave compliant data (avro encoded) to ingest into GeoWave.
+
+* `mrToGW <hdfs host:port/path to base directory to write to> <store name> <comma delimited index/group list> <options>`
+
+options include --kafkaprops, --groupId, --zookeeperConnect, --autoOffsetReset, --fetchMessageMaxBytes, --consumerTimeoutMs,  -q or --quiet can be used to output nothing, -x or --extension will limit the extensions, and -f or --format will limit the formats to try,  -c and --clean will delete the data from HDFS when complete. This is useful in conjunction with `localToHdfs` to stage data to HDFS and then parallelize ingest into GeoWave using mapreduce.
+
+* `localToMrGW <file or directory> <hdfs host:port/path to base directory to write to> <store name> <comma delimited index/group list> <options>`
+
+This wraps localToHdfs with mrToGW operations, run serially, all options are the combination of these individual operation options.
+ 
+* `listformat`
+
+print out the formats available with descriptions for what they support
+
+### `store` _Operations to manage a remote store_
+* `listindex`
+
+display all indices in this remote store
+
+* `listadapter`
+
+display all adapters in this remote store
+
+* `liststat`
+
+display all stats in this remote store
+* `rmindex`
+
+remove an index from the remote store and all associated data for the index
+
+* `rmadapter`
+
+remove an adapter from the remote store and all associated data for the adapter
+
+* `rmstat`
+
+remove a statistic from the remote store. You will be prompted with are you sure.
+
+* `calcstat`
+
+calculate a specific statistic in the remote store, given adapter ID and statistic ID.  If that stat already exists you will be prompted with an are you sure you want to overwrite it.
+
+* `recalcstats`
+
+recalculate all stats
+
+### `analytic` _Commands that run mapreduce or spark processing to enhance an existing GeoWave dataset_
+* `kde`
+* `kmeansparallel`
+* `nn`
+* `dbscan`
+* `kmeansjump`
