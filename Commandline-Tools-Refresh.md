@@ -77,6 +77,7 @@ This wraps localToHdfs with mrToGW operations, run serially, all options are the
 print out the formats available with descriptions for what they support
 
 ### `store` _Operations to manage a remote store_
+Subcommands:
 * `listindex <store>`
 
 display all indices in this remote store
@@ -114,6 +115,8 @@ recalculate all stats
 You will be prompted with are you sure.  If yes, you will delete all information in this store (data and metadata).
 
 ### `analytic` _Commands that run mapreduce or spark processing to enhance an existing GeoWave dataset_
+Subcommands:
+
 TODO: polish this, for now we can try to mimic behavior one-to-one with what exists except replace `-store <storename>` in any place that currently uses the individual connection params
 * `kde`
 * `kmeansparallel`
