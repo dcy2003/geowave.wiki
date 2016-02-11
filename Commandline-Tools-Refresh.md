@@ -8,7 +8,7 @@ Subcommands:
 
 options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration (meaning default values for future stores that are configured will be this), -n or --namespace, and -\<typename>.\<option> where <typename> for example could be accumulo, and <option> includes each of those individual options such as zookeeper, user, and instance.  All options will be prompted with defaults provided if they are not given on the command line explicitly.  -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
  
-* `rmstore <name>`
+* `rmstore <name> <options>`
 
 Will prompt the user with "are you sure" and then will delete all config associated with the name.
  -f or --force will immediately error if required options aren't given and not prompt the user for yes/no.
@@ -21,12 +21,12 @@ Copy the store info from <name> to <newname> any option provided will override t
 
 options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration (meaning default values for future indices that are configured will be this), -np or --numpartitions, -ps or --partitionstategy and -\<typename>.\<option> where <typename> for example could be spatialtemporal, and <option> includes each of those individual options such as period, bias, and pointTimestampOnly.  All options will be prompted with defaults provided if they are not given on the command line explicitly. -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
 
-* `rmindex <name>`
+* `rmindex <name> <options>`
 
 Will prompt the user with "are you sure" and then will delete all config associated with the name.
  -f or --force will immediately error if required options aren't given and not prompt the user for yes/no.
 
-* `cpindex <name> <newname>`
+* `cpindex <name> <newname> <options>`
 
 Copy the index info from <name> to <newname> any option provided will override the property of <name> when copied to <newname>.
 
@@ -34,7 +34,7 @@ Copy the index info from <name> to <newname> any option provided will override t
 
 Group multiple index configurations together given a name.  This acts as a convenience for re-using multiple indices together on ingest.
 
-* `rmindexgrp <grpname>`
+* `rmindexgrp <grpname> <options>`
 
 Will prompt the user with "are you sure" and then will delete all config associated with the group name.
  -f or --force will immediately error if required options aren't given and not prompt the user for yes/no.
@@ -43,7 +43,7 @@ Will prompt the user with "are you sure" and then will delete all config associa
 
 Will set a valid property name within the cache.  This can be useful if you want to update a particular property of a index or store.
 
-* `list` 
+* `list <options>` 
 
 List all properties in local config.  -f or --filter will allow you to give a regex to filter the list by (useful regexes may be 'store' or 'index' to isolate properties for one or the other or a particular store/index name to further isolate the list).
 
@@ -88,6 +88,7 @@ display all adapters in this remote store
 * `liststat <store>`
 
 display all stats in this remote store
+
 * `rmindex <store> <indexId>`
 
 remove an index from the remote store and all associated data for the index
@@ -102,9 +103,9 @@ remove a statistic from the remote store. You will be prompted with are you sure
 
 * `calcstat <statId> <adapterId>`
 
-calculate a specific statistic in the remote store, given adapter ID and statistic ID.  If that stat already exists you will be prompted with an are you sure you want to overwrite it.
+calculate a specific statistic in the remote store, given adapter ID and statistic ID.  If that stat already exists you will be prompted confirming if you are you sure you want to overwrite it.
 
-* `recalcstats`
+* `recalcstats <store>`
 
 recalculate all stats
 
@@ -113,6 +114,7 @@ recalculate all stats
 You will be prompted with are you sure.  If yes, you will delete all information in this store (data and metadata).
 
 ### `analytic` _Commands that run mapreduce or spark processing to enhance an existing GeoWave dataset_
+TODO: polish this, for now we can try to mimic behavior one-to-one with what exists except replace `-store <storename>` in any place that currently uses the individual connection params
 * `kde`
 * `kmeansparallel`
 * `nn`
