@@ -2,11 +2,11 @@ We are migrating our commandline tools to JCommander and considering ways to mak
 
 We will create a temp directory with cached information that can be re-used across command line runs ('.geowave directory').
 
-### `config` _Commands that effect local configuration only_
+### `config` _Commands that affect local configuration only_
 Subcommands:
 * `addstore <name> <options>`
 
-options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration (meaning default values for future stores that are configured will be this), -n or --namespace, and -\<typename>.\<option> where <typename> for example could be accumulo, and <option> includes each of those individual options such as zookeeper, user, and instance.  All options will be prompted with defaults provided if they are not given on the command line explicitly.  -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
+options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration (meaning default values for future stores that are configured will be this), -ds or --dataset to represent an isolated set of data (what "geowave namespace" used to be, a table prefix) and -\<typename>.\<option> where <typename> for example could be accumulo, and <option> includes each of those individual options such as zookeeper, user, accumulo namespace (the concept of geowave namespace is simply replaced by the name of the store), and instance.  All options will be prompted with defaults provided if they are not given on the command line explicitly.  -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
  
 * `rmstore <name> <options>`
 
@@ -76,7 +76,7 @@ This wraps localToHdfs with mrToGW operations, run serially, all options are the
 
 print out the formats available with descriptions for what they support
 
-### `store` _Operations to manage a remote store_
+### `remote` _Operations to manage a remote store_
 Subcommands:
 * `listindex <store>`
 
