@@ -123,3 +123,18 @@ TODO: polish this, for now we can try to mimic behavior one-to-one with what exi
 * `nn`
 * `dbscan`
 * `kmeansjump`
+
+***
+## Pluggable Interfaces
+### Store Factory Family (StoreFactoryFamilySpi)
+Currently each type of store has an Spi extension to register itself.  The primary plugin of the store factory family must continue to exist.  The other individual Spi extension points are nice to have but not necessary.
+
+### Dimensionality Type for Indexing (IngestDimensionalityTypeProviderSpi)
+Our generic multi-dimensional indexing is fed specific dimensionality definitions through this mechanism.  It must stay pluggable as we have many other use cases in mind for multi-dimensional indexing, spatial and spatial-temporal are 2 special cases.  This is initially what provides the system with an Index.
+
+### Commandline Operations (CLIOperationProviderSpi)
+This is fundamentally how our commandline tool is provided with commands.
+
+### Ingest Formats (IngestFormatPluginProviderSpi)
+This is how new file formats can easily be added to the ingest tool.  Also, this is initially what provides the system with a DataAdapter.
+
