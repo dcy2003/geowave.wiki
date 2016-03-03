@@ -6,7 +6,7 @@ We will create a temp directory with cached information that can be re-used acro
 Subcommands:
 * `addstore <name> <options>`
 
-options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration (meaning default values for future stores that are configured will be this), -ds or --dataset to represent an isolated set of data (what "geowave namespace" used to be, a table prefix) and -\<typename>.\<option> where <typename> for example could be accumulo, and <option> includes each of those individual options such as zookeeper, user, accumulo namespace (the concept of geowave namespace is simply replaced by the name of the store), and instance.  All options will be prompted with defaults provided if they are not given on the command line explicitly.  -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
+options include -t or --type <typename>, -d or --default flag to indicate to make this the default configuration (meaning default values for future stores that are configured will be this), (the name of the store and what "geowave namespace" used to be, a table prefix) and -\<typename>.\<option> where <typename> for example could be accumulo, and <option> includes each of those individual options such as zookeeper, user, accumulo namespace (the concept of geowave namespace is simply replaced by the name of the store), and instance.  All options will be prompted with defaults provided if they are not given on the command line explicitly.  -f or --force will immediately error if required options aren't given and not prompt the user to fulfill any missing options.
  
 * `rmstore <name> <options>`
 
