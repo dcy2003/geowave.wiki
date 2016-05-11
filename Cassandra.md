@@ -24,6 +24,17 @@ Wide rows have two caveats.  First, a row's columns are stored together on a nod
 
 Each row contains a Bloom Filter of the column names in the row.   Thus, scans across a row should be efficient. Furthermore, rows contain a column index for columns that collectively expand beyond a configured size (a page size). During query processing, the column index is when determining an column offset into the row.  This occurs when a query  requests a start column (position) or descending order.  
 
+The primary search criteria for GeoWave is a set of ranges over a set of bytes.  Dividing bytes into two parts is the recommended design.  The first part, the higher order bytes, is used as the row key and the adapter id.  The second part, the lower order bytes, are used as part of the column name.   The column name is a composite key, which includes the data id. The 
+
+   CREATE TABLE IDX (
+     horowid bigint,
+     adapterid text,
+     lowrowid bigint,
+     dataid text,
+     data blob
+     PRIMARY KEY ((horowid , adapterid), lowrowid ,dataid )
+    ) WITH CLUSTERING ORDER BY (lowrowid ,dataid ASC);
+
 ## Secondary Indexing
 
 Cassandra has a rich set of secondary capabilities. SSTable attached secondary indices are an effective architecture for handling text indexing.  
@@ -32,7 +43,7 @@ Unlike the GeoWave API, Cassandra's query optimizer can choose the appropriate s
 
 ## Visibility
 
-Cassandra does not have native cell level security.   Custom filters would be needed.  There are a few approaches that could used to handle security.  (1) Include security within the column name.  (2) Include security in a separate column/value describing security for all attributes.  This is the default behavior used to identify security for attributes in the GeoSever plugin.
+Cassandra does not have native cell level security.   Custom filters would be needed.  There are a few approaches that could used to handle security.  (1) Include security within the column name.  (2) Include security in a column value describing security for all attributes (the default behavior used to identify security for attributes in the GeoSever plugin).
 
 
 
