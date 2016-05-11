@@ -26,14 +26,14 @@ Each row contains a Bloom Filter of the column names in the row.   Thus, scans a
 
 The primary search criteria for GeoWave is a set of ranges over a set of bytes.  Dividing bytes into two parts is the recommended design.  The first part, the higher order bytes, is used as the row key and the adapter id.  The second part, the lower order bytes, are used as part of the column name.   The column name is a composite key, which includes the data id. The 
 
-   CREATE TABLE IDX (
-     horowid bigint,
-     adapterid text,
-     lowrowid bigint,
-     dataid text,
-     data blob
-     PRIMARY KEY ((horowid , adapterid), lowrowid ,dataid )
-    ) WITH CLUSTERING ORDER BY (lowrowid ,dataid ASC);
+     CREATE TABLE IDX (
+      horowid bigint,
+      adapterid text,
+      lowrowid bigint,
+      dataid text,
+      data blob
+      PRIMARY KEY ((horowid , adapterid), lowrowid ,dataid )
+     ) WITH CLUSTERING ORDER BY (lowrowid ,dataid ASC);
 
 ## Secondary Indexing
 
