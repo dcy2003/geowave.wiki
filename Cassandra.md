@@ -24,7 +24,7 @@ Wide rows have two caveats.  First, a row's columns are stored together on a nod
 
 Each row contains a Bloom Filter of the column names in the row.   Thus, scans across a row should be efficient. Furthermore, rows contain a column index for columns that collectively expand beyond a configured size (a page size). During query processing, the column index is when determining an column offset into the row.  This occurs when a query  requests a start column (position) or descending order.  
 
-The primary search criteria for GeoWave is a set of ranges over a set of bytes.  Dividing bytes into two parts is the recommended design.  The first part, the higher order bytes, is used as the row key and the adapter id.  The second part, the lower order bytes, are used as part of the column name.   The column name is a composite key, which includes the data id. The 
+The primary search criteria for GeoWave is a set of ranges over a set of bytes.  Dividing bytes into two parts is the recommended design.  The first part, the higher order bytes, is used as the row key and the adapter id.  The second part, the lower order bytes, are used as part of the column name.   The column name is a composite key, which includes the data id. 
 
      CREATE TABLE IDX (
       horowid bigint,
@@ -32,8 +32,16 @@ The primary search criteria for GeoWave is a set of ranges over a set of bytes. 
       lowrowid bigint,
       dataid text,
       data blob
-      PRIMARY KEY ((horowid , adapterid), lowrowid ,dataid )
+      PRIMARY KEY ((horowid , adapterid), lowrowid, dataid)
      ) WITH CLUSTERING ORDER BY (lowrowid ,dataid ASC);
+
+A concern with this approach is the amount size of the low and higher order columns.  Too few bits in higher order columns results in too little rows and an overflow of columns.  Too many bits in the higher order column results in queries with long 'in' clauses:
+
+    select * from IDC where (horowid,adapterid) in ((434343434,'123'),(04934034,'123'),(304932,'123'),(4340394349,'123'),...) and lowrowid >= 4554 and lowrowid <= 574;
+
+Each howrowid, adapterid pair needs to be constructed (combinatorially) over the entire query range.  Once a combination has reached a certain capacity (or estimated to reach), it is more efficient to perform an unrestricted row  scan; the column scan is still valid.
+
+In the table description, all the datatypes are stored in a single blob. It is certainly possible attemp to store some basic Java types for each attribute OR use Json to store the data.  For user defined types, they may be stored as Blob.  Note: Geometry is one such type that is not present on Cassandra. More on this later.
 
 ## Secondary Indexing
 
@@ -45,7 +53,33 @@ Unlike the GeoWave API, Cassandra's query optimizer can choose the appropriate s
 
 Cassandra does not have native cell level security.   Custom filters would be needed.  There are a few approaches that could used to handle security.  (1) Include security within the column name.  (2) Include security in a column value describing security for all attributes (the default behavior used to identify security for attributes in the GeoSever plugin).
 
+## Server Side filtering
 
+GeoWave has compensated for the lack of support for query side filtering and aggregation by adding custom filters and aggregators.   Cassandra supports custom functions and aggregators (UDFs). The only issue is that they must be defined in terms of scripts provided to Cassandra using Cassandra's built in types (e.g. standard Java).
+
+      CREATE OR REPLACE FUNCTION fLog (input double) CALLED ON NULL INPUT RETURNS double LANGUAGE java AS 'return Double.valueOf(Math.log(input.doubleValue()));';
+
+One solution is to place GeoWave related components on the classpath of each Cassandra server.  This is not recommended since new nodes would need to be provisioned identically.  
+
+### GeoWave JAR file on Cassandra classpath.
+
+In this case, two  UDFs are needed:
+     CREATE OR REPLACE FUNCTION geoWaveFilter(adapterid text, dataid text, input blob, filterexp text) CALLED ON NULL INPUT RETURNS Boolean LANGUAGE java AS 'return GeoWaveFilter.runFilter(adapterid, dataid, input, filterexp)';
+     CREATE OR REPLACE FUNCTION geoWaveAggregate(adapterid text, dataid text, input blob, aggregateexp text) CALLED ON NULL INPUT  RETURNS blob LANGUAGE java AS 'return GeoWaveFilter.runFilter(adapterid, dataid, input, filterexp)';
+
+The last argument of each function is a text or blob represention of the filter or aggregate, serialized by the PersistenUtils. Ugly, but flexible.
+
+### Without GeoWave JAR file on Cassandra classpath
+
+An effort to identify each type of filter, data type and function can be used identify a proper translation to Cassandra's existing set of types, filters and aggregates.  This leads a more readable and natural presentation of GeoWave data in Cassandra.  For example, the CQLFilter can be translated into a CQL expression for Cassandra.  For those types not present in Cassandra, client filtering is still needed.
+
+### Mix of the two approaches
+
+Placing some GeoWave functionality on the Cassandra classpath to support Geometry allows some of the basic filters to be translated into Cassandra UDFs, such as geometry range checks (Polygons). 
+
+### Recommended Approach
+
+Support both.  An initial offering performs client side filtering and the ugly UDF approach.  As the product matures, improve the translation of filters to Cassandra CQL.
 
 
 
