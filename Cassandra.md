@@ -20,6 +20,8 @@ The primary index for a Cassandra table is the row key.    Secondary indices in 
 
 Cassandra design is akin to a nested sorted map.  Row keys reference a sorted map of column key/values.  Both are unbounded, supporting wide rows.  Columns can be organized into super columns (columns within columns) and composite columns (two keys combined into a single column).  Cassandra allows 2 billion columns per row.  Column key names should be short, as the name is replicated for each cell.  It is permissible to place the value in the key, leaving the column value null.
 
+Wide rows have two caveats.  First, a row's columns are stored together on a node.  A wide row can result in a hotspot.  Second, wide rows cannot fit into memory.  Row caching cannot be used.
+
 
 
 
