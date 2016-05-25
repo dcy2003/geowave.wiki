@@ -3,7 +3,7 @@ This will actually be quick.  The easiest way to have a GeoWave cluster is to ju
 http://ngageoint.github.io/geowave/documentation.html#running-from-emr-2
 Following those steps will give you a GeoWave cluster on AWS within minutes.
 
-In fact in the baseline [here](https://github.com/ngageoint/geowave/tree/master/deploy/emr/4/gdelt-example) there is a set of scripts that will automatically run through this example as an EMR bootstrap action (cheating).  
+In fact in the baseline [here](https://github.com/ngageoint/geowave/tree/master/deploy/emr/4/gdelt-example) there is a set of scripts that will automatically run through this example as an EMR bootstrap action so after starting EMR you will end up with a running GeoWave cluster with GDELT data ingested and a point layer and KDE layer exposed through GeoServer on port 8000 of the master node(using this script would of course be cheating!).  
 
 
 
