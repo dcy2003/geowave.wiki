@@ -60,4 +60,4 @@ hadoop jar ${GEOWAVE_TOOLS_HOME}/geowave-tools.jar analytic kde --featureType gd
 </div>
 Again, like the point ingest you can verify this step completed successfully by viewing the tables in the Accumulo monitor (port 50095 on your master node).  There should be a set of tables prefixed by geowave.kde_gdelt that represent your kernel density estimate results.
 
-# Run Analytics
+# Setup GeoServer Layers
