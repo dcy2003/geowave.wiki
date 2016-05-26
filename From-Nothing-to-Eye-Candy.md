@@ -46,6 +46,7 @@ geowave ingest localtogw $STAGING_DIR/gdelt gdelt-accumulo gdelt-spatial -f gdel
 </div>
 </div>
 </div>
+You can verify this step completed successfully by viewing the tables in the Accumulo monitor (port 50095 on your master node).  There should be a set of tables prefixed by geowave.gdelt that represents your GDELT points.
 
 # Run Analytics
 Now let's show an example distributed process that may be run after that data has been ingested.  In this case we will choose to run a Kernel Density Estimate (KDE) that can be used with a supplied color ramp to display a heatmap.  We will configure a new store, just so we can store the data in entirely separate tables from the original dataset.  Keep in mind this step is unnecessary if you'd prefer to keep the data in the same tables.  We are configuring "gdelt-accumulo-out" as a store that we reference in the KDE command as the output of the analytic.
@@ -57,3 +58,6 @@ hadoop jar ${GEOWAVE_TOOLS_HOME}/geowave-tools.jar analytic kde --featureType gd
 </div>
 </div>
 </div>
+Again, like the point ingest you can verify this step completed successfully by viewing the tables in the Accumulo monitor (port 50095 on your master node).  There should be a set of tables prefixed by geowave.kde_gdelt that represent your kernel density estimate results.
+
+# Run Analytics
