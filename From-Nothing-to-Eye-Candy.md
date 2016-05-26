@@ -24,7 +24,7 @@ Now that we have the data, let's make sure to configure Accumulo properly.  Let'
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash" data-lang="bash">
 ## configure accumulo
-cat <<EOF | accumulo shell -u root -p secret -e "createuser geowave"
+cat &lt;&lt;EOF | accumulo shell -u root -p secret -e "createuser geowave"
 geowave
 geowave
 EOF
