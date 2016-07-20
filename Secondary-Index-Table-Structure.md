@@ -31,9 +31,9 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + attribute name | field ID 1 | attribute visibility | field value 1 |
-| indexed attribute | adapter ID + attribute name | field ID 2 | attribute visibility | field value 2 |
-| indexed attribute | adapter ID + attribute name | field ID 3 | attribute visibility | field value 3 |
+| indexed attribute | adapter ID + attribute name | field1 ID | attribute visibility | field1 value |
+| indexed attribute | adapter ID + attribute name | field2 ID | attribute visibility | field2 value |
+| indexed attribute | adapter ID + attribute name | field3 ID | attribute visibility | field3 value |
 
 ## Full
 
