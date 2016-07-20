@@ -15,8 +15,8 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 | **TYPE** | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |---------|-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| **Join** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | (empty) |
-| **Partial** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
-| **Full** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
+| **Join** | indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | (empty) |
+| **Partial** | indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
+| **Full** | indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
 
 This structure will allow a client to determine which table to scan based on the attribute type (text, numeric, temporal), build the scan range(s) from the query predicates, and filter the fetched columns by the particular attribute specified in the query predicate.  The combination of ID+CF+CQ will be unique (flaw in the previous design) which should support updates via the versioning iterator.
