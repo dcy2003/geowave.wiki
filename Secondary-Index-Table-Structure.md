@@ -31,19 +31,19 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + indexed attribute name | field1 ID | attribute visibility | field1 value |
-| indexed attribute | adapter ID + indexed attribute name | field2 ID | attribute visibility | field2 value |
-| indexed attribute | adapter ID + indexed attribute name | field3 ID | attribute visibility | field3 value |
+| indexed attribute | adapter ID + indexed attribute name | field1 ID + data ID | attribute visibility | field1 value |
+| indexed attribute | adapter ID + indexed attribute name | field2 ID + data ID | attribute visibility | field2 value |
+| indexed attribute | adapter ID + indexed attribute name | field3 ID + data ID | attribute visibility | field3 value |
 
 ## Full
 
 | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + indexed attribute name | field1 ID | attribute visibility | field1 value |
-| indexed attribute | adapter ID + indexed attribute name | field2 ID | attribute visibility | field2 value |
-| indexed attribute | adapter ID + indexed attribute name | field3 ID | attribute visibility | field3 value |
-| indexed attribute | adapter ID + indexed attribute name | field4 ID | attribute visibility | field5 value |
-| indexed attribute | adapter ID + indexed attribute name | field5 ID | attribute visibility | field4 value |
+| indexed attribute | adapter ID + indexed attribute name | field1 ID + data ID | attribute visibility | field1 value |
+| indexed attribute | adapter ID + indexed attribute name | field2 ID + data ID | attribute visibility | field2 value |
+| indexed attribute | adapter ID + indexed attribute name | field3 ID + data ID | attribute visibility | field3 value |
+| indexed attribute | adapter ID + indexed attribute name | field4 ID + data ID | attribute visibility | field5 value |
+| indexed attribute | adapter ID + indexed attribute name | field5 ID + data ID | attribute visibility | field4 value |
 
 # Justification
 
