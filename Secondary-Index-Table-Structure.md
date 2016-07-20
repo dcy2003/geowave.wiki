@@ -39,7 +39,11 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | serialized {fieldId,value} pairs |
+| indexed attribute | adapter ID + indexed attribute name | field1 ID | attribute visibility | field1 value |
+| indexed attribute | adapter ID + indexed attribute name | field2 ID | attribute visibility | field2 value |
+| indexed attribute | adapter ID + indexed attribute name | field3 ID | attribute visibility | field3 value |
+| indexed attribute | adapter ID + indexed attribute name | field4 ID | attribute visibility | field5 value |
+| indexed attribute | adapter ID + indexed attribute name | field5 ID | attribute visibility | field4 value |
 
 This structure should allow a client to:
 * determine which table to scan based on the attribute type (text, numeric, temporal)
