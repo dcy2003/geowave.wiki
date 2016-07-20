@@ -19,7 +19,7 @@ There are various tradeoffs to consider when deciding which type of secondary in
 
 # Proposed Table Structure
 
-Separate tables will exist for text, numeric, and temporal attributes.  Below is the proposed secondary index structure for each index type.  `+` denotes a composite value containing each of the listed elements.  The example below assumes a type with 5 total attributes, and the partial index assumes 3 of those 5 have been marked for indexing (`field1`,`field2`,`field3`)
+Separate tables will exist for text, numeric, and temporal attributes.  Below is the proposed secondary index structure for each index type.  `+` denotes a composite value containing each of the listed elements.  The example below assumes a feature type with 5 total attributes, and the partial index assumes 3 of those 5 have been marked for indexing (`field1`, `field2`, `field3`)
 
 ## Join
 
