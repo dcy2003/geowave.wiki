@@ -6,7 +6,7 @@ GeoWave will provide the ability to configure secondary indices at the attribute
 
 GeoWave will support three secondary index types (each configurable per indexed attribute):
 * **Join** - an inverted index that requires a secondary lookup against the primary index
-* **Partial** - stores a user-defined subset of attribute values to avoid a secondary lookup against the primary index to retrieve those attributes
+* **Partial** - stores a user-defined subset of attribute values to avoid a secondary lookup against the primary index when those are the only attributes being requested
 * **Full** - stores all attributes for a feature to avoid the need for a secondary lookup against the primary index
 
 There are various tradeoffs to consider when deciding which type of secondary index to use.  For example, a **Join** index requires the least space and will also have less impact on ingest performance, however queries are not optimized to the fullest extent due to the required secondary lookup.  A **Full** index requires the most space and will also have the largest impact on ingest performance, however queries that choose a full index (via the QueryPlanner) will be full optimized due to the avoidance of a secondary lookup.  When a subset of attributes is known in advance for all queries, a **Partial** index can provide an attractive middle ground.
