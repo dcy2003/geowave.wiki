@@ -24,7 +24,13 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 | **TYPE** | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |---------|-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
 | **Join** | indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | (empty) |
+
+| **TYPE** | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
+|---------|-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
 | **Partial** | indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
+
+| **TYPE** | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
+|---------|-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
 | **Full** | indexed attribute | adapter ID + attribute name | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
 
 This structure will allow a client to determine which table to scan based on the attribute type (text, numeric, temporal), build the scan range(s) from the query predicates, and filter the fetched columns by the particular attribute specified in the query predicate.  The combination of ID+CF+CQ will be unique (which addresses a flaw in the [previous design](https://github.com/dcy2003/geowave/wiki/Secondary-Indexing)) which should support updates via the versioning iterator.  Finally, unlike the previous design, no iterator is required.
