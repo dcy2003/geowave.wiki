@@ -16,5 +16,5 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 | **TYPE** | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |---------|-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
 | **Join** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | (empty) |
-| **Partial** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | <fieldId,value> pairs |
-| **Full** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | <fieldId,value> pairs |
+| **Partial** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
+| **Full** | indexed attribute | attribute name + adapter ID | primary index id + primary row ID | attribute visibility | {fieldId,value} pairs |
