@@ -1,6 +1,6 @@
 # Supported Query Predicates
 
-GeoWave will provide the ability to configure secondary indices at the attribute level to support the following types of query predicates:
+GeoWave will provide the ability to configure secondary indices at the attribute level to support the following types of CQL query predicates:
 * **exact match** of text, numeric, or date/time attributes
 * **comparison operations** for numeric attributes (`>`,`<`,`>=`,`<=`)
 * **comparison operations** for temporal attributes (`before`,`after`)
