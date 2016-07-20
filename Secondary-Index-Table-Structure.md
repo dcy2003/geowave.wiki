@@ -29,7 +29,7 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 ## Partial
 
-| **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
+| **Row ID** | **Column Family** | **Column Qualifier** | **Visibility** | **Value** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
 | indexed attribute | adapter ID + indexed attribute name | field1 ID + data ID | attribute visibility | field1 value |
 | indexed attribute | adapter ID + indexed attribute name | field2 ID + data ID | attribute visibility | field2 value |
@@ -37,7 +37,7 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 ## Full
 
-| **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
+| **Row ID** | **Column Family** | **Column Qualifier** | **Visibility** | **Value** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
 | indexed attribute | adapter ID + indexed attribute name | field1 ID + data ID | attribute visibility | field1 value |
 | indexed attribute | adapter ID + indexed attribute name | field2 ID + data ID | attribute visibility | field2 value |
