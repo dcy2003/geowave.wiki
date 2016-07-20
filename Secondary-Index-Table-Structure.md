@@ -11,7 +11,7 @@ GeoWave will support three secondary index types (each configurable per indexed 
 
 There are various tradeoffs to consider when deciding which type of secondary index to use.  For example, a **Join** index requires the least space and will also have less impact on ingest performance, however queries are not optimized to the fullest extent due to the required secondary lookup.  A **Full** index requires the most space and will also have the largest impact on ingest performance, however queries that choose a full index (via the QueryPlanner) will be full optimized due to the avoidance of a secondary lookup.  When a subset of attributes is known in advance for all queries, a **Partial** index can provide an attractive middle ground.
 
-Below is the proposed secondary index structure:
+Separate tables will exist for text, numeric, and temporal attributes.  Below is the proposed secondary index structure for each index type (join, partial, full):
 
 | **TYPE** | **Row ID** | **CF** | **CQ** | **VIS** | **VALUE** |
 |---------|-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
