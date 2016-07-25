@@ -25,25 +25,25 @@ Separate tables will exist for text, numeric, and temporal attributes.  Below is
 
 | **Row ID** | **Column Family** | **Column Qualifier** | **Visibility** | **Value** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + indexed attribute name | primary index id + primary row ID | indexed attribute visibility | (empty) |
+| indexed attribute | adapter ID + indexed attribute field ID | primary index id + primary row ID | indexed attribute visibility | (empty) |
 
 ## Partial
 
 | **Row ID** | **Column Family** | **Column Qualifier** | **Visibility** | **Value** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + indexed attribute name | field1 ID + data ID | attribute visibility | field1 value |
-| indexed attribute | adapter ID + indexed attribute name | field2 ID + data ID | attribute visibility | field2 value |
-| indexed attribute | adapter ID + indexed attribute name | field3 ID + data ID | attribute visibility | field3 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field1 ID + data ID | attribute visibility | field1 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field2 ID + data ID | attribute visibility | field2 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field3 ID + data ID | attribute visibility | field3 value |
 
 ## Full
 
 | **Row ID** | **Column Family** | **Column Qualifier** | **Visibility** | **Value** |
 |-------------------|-----------------------------|-----------------------------------|----------------------|-----------------------|
-| indexed attribute | adapter ID + indexed attribute name | field1 ID + data ID | attribute visibility | field1 value |
-| indexed attribute | adapter ID + indexed attribute name | field2 ID + data ID | attribute visibility | field2 value |
-| indexed attribute | adapter ID + indexed attribute name | field3 ID + data ID | attribute visibility | field3 value |
-| indexed attribute | adapter ID + indexed attribute name | field4 ID + data ID | attribute visibility | field5 value |
-| indexed attribute | adapter ID + indexed attribute name | field5 ID + data ID | attribute visibility | field4 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field1 ID + data ID | attribute visibility | field1 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field2 ID + data ID | attribute visibility | field2 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field3 ID + data ID | attribute visibility | field3 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field4 ID + data ID | attribute visibility | field5 value |
+| indexed attribute | adapter ID + indexed attribute field ID | field5 ID + data ID | attribute visibility | field4 value |
 
 # Justification
 
